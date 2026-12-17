@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AL DAYEH Printing & Packaging | مطبعة الداية للطباعة والتغليف</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans (English) & Cairo (Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0B0B0F',
+              card: '#18181D',
+              cardHover: '#23232A',
+              orange: '#F27D3D',
+              amber: '#F59E0B',
+              gold: '#F7B731',
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            arabic: ['Cairo', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================
+       Theme Design Tokens (3 Curated Themes)
+       ========================================= */
+    :root,
+    body[data-theme="sunset"] {
+      --bg-base: #0b0b0e;
+      --bg-gradient: radial-gradient(circle at 20% 10%, rgba(242, 125, 61, 0.24), transparent 45%),
+                     radial-gradient(circle at 85% 25%, rgba(247, 183, 49, 0.16), transparent 48%),
+                     radial-gradient(circle at 50% 90%, rgba(184, 82, 42, 0.22), transparent 50%),
+                     linear-gradient(160deg, #0b0b0e 0%, #141115 55%, #0c0a0d 100%);
+      --orb-1: #F27D3D;
+      --orb-2: #F7B731;
+      --orb-3: #B8522A;
+      --dot-color: rgba(255, 255, 255, 0.085);
+      --text-primary: #F8F8FA;
+      --text-secondary: #B4B4C0;
+      --text-muted: #8E8E9B;
+      --card-bg: rgba(26, 24, 29, 0.66);
+      --card-bg-hover: rgba(38, 34, 41, 0.82);
+      --card-border: rgba(255, 255, 255, 0.10);
+      --card-border-hover: rgba(242, 125, 61, 0.52);
+      --card-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+      --card-shadow-hover: 0 16px 36px -10px rgba(242, 125, 61, 0.28);
+      --pill-bg: rgba(255, 255, 255, 0.06);
+      --pill-border: rgba(255, 255, 255, 0.12);
+      --badge-bg: rgba(24, 22, 26, 0.72);
+      --divider: rgba(255, 255, 255, 0.08);
+      --copy-btn-bg: rgba(255, 255, 255, 0.08);
+      --copy-btn-text: #E4E4EA;
+      --accent-heading: #F7B731;
+    }
+
+    body[data-theme="midnight"] {
+      --bg-base: #070C17;
+      --bg-gradient: radial-gradient(circle at 18% 15%, rgba(56, 189, 248, 0.20), transparent 46%),
+                     radial-gradient(circle at 82% 28%, rgba(247, 183, 49, 0.18), transparent 46%),
+                     radial-gradient(circle at 45% 88%, rgba(30, 64, 175, 0.28), transparent 52%),
+                     linear-gradient(160deg, #060B14 0%, #0D1729 55%, #070D19 100%);
+      --orb-1: #38BDF8;
+      --orb-2: #F7B731;
+      --orb-3: #2563EB;
+      --dot-color: rgba(186, 230, 253, 0.08);
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --text-muted: #7C8FA6;
+      --card-bg: rgba(15, 26, 46, 0.62);
+      --card-bg-hover: rgba(22, 37, 64, 0.80);
+      --card-border: rgba(148, 163, 184, 0.16);
+      --card-border-hover: rgba(247, 183, 49, 0.55);
+      --card-shadow: 0 12px 32px -12px rgba(2, 6, 23, 0.72);
+      --card-shadow-hover: 0 16px 36px -10px rgba(56, 189, 248, 0.26);
+      --pill-bg: rgba(148, 163, 184, 0.10);
+      --pill-border: rgba(148, 163, 184, 0.20);
+      --badge-bg: rgba(15, 26, 46, 0.72);
+      --divider: rgba(148, 163, 184, 0.14);
+      --copy-btn-bg: rgba(148, 163, 184, 0.12);
+      --copy-btn-text: #E2E8F0;
+      --accent-heading: #F7B731;
+    }
+
+    body[data-theme="paper"] {
+      --bg-base: #FBF7F2;
+      --bg-gradient: radial-gradient(circle at 18% 12%, rgba(242, 125, 61, 0.20), transparent 46%),
+                     radial-gradient(circle at 86% 24%, rgba(247, 183, 49, 0.22), transparent 48%),
+                     radial-gradient(circle at 48% 92%, rgba(251, 207, 175, 0.36), transparent 52%),
+                     linear-gradient(160deg, #FDF9F4 0%, #F7EFE5 52%, #FBF6F0 100%);
+      --orb-1: #F27D3D;
+      --orb-2: #F7B731;
+      --orb-3: #FDBA74;
+      --dot-color: rgba(120, 90, 60, 0.10);
+      --text-primary: #1C1917;
+      --text-secondary: #57534E;
+      --text-muted: #78716C;
+      --card-bg: rgba(255, 255, 255, 0.72);
+      --card-bg-hover: rgba(255, 255, 255, 0.94);
+      --card-border: rgba(28, 25, 23, 0.08);
+      --card-border-hover: rgba(242, 125, 61, 0.50);
+      --card-shadow: 0 12px 30px -12px rgba(120, 72, 36, 0.14);
+      --card-shadow-hover: 0 16px 34px -10px rgba(242, 125, 61, 0.22);
+      --pill-bg: rgba(255, 255, 255, 0.70);
+      --pill-border: rgba(28, 25, 23, 0.10);
+      --badge-bg: rgba(255, 255, 255, 0.78);
+      --divider: rgba(28, 25, 23, 0.09);
+      --copy-btn-bg: rgba(28, 25, 23, 0.06);
+      --copy-btn-text: #292524;
+      --accent-heading: #D95F26;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.45s ease, color 0.35s ease;
+    }
+
+    .font-ar {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    /* Animated Aurora Mesh Layer */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bg-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(95px);
+      opacity: 0.28;
+      will-change: transform;
+      transition: background-color 0.6s ease, opacity 0.45s ease;
+    }
+
+    .orb-1 {
+      width: 24rem;
+      height: 24rem;
+      top: -6rem;
+      left: -6rem;
+      background-color: var(--orb-1);
+      animation: driftOne 16s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 26rem;
+      height: 26rem;
+      top: 32%;
+      right: -8rem;
+      background-color: var(--orb-2);
+      animation: driftTwo 20s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 22rem;
+      height: 22rem;
+      bottom: -5rem;
+      left: 18%;
+      background-color: var(--orb-3);
+      animation: driftThree 18s ease-in-out infinite alternate;
+    }
+
+    body[data-theme="paper"] .bg-orb {
+      opacity: 0.34;
+    }
+
+    @keyframes driftOne {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(55px, 40px) scale(1.12); }
+      100% { transform: translate(-25px, 75px) scale(0.95); }
+    }
+
+    @keyframes driftTwo {
+      0% { transform: translate(0, 0) scale(1.05); }
+      50% { transform: translate(-60px, -45px) scale(0.94); }
+      100% { transform: translate(-20px, 50px) scale(1.1); }
+    }
+
+    @keyframes driftThree {
+      0% { transform: translate(0, 0) scale(0.96); }
+      50% { transform: translate(45px, -55px) scale(1.14); }
+      100% { transform: translate(-40px, -20px) scale(1.02); }
+    }
+
+    /* Fine Halftone / Dot Grid Print-House Texture Overlay */
+    .halftone-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 20px 20px;
+      mask-image: radial-gradient(circle at 50% 40%, black 40%, transparent 95%);
+      -webkit-mask-image: radial-gradient(circle at 50% 40%, black 40%, transparent 95%);
+    }
+
+    /* Gradient Text */
+    .text-gradient {
+      background: linear-gradient(135deg, #F27D3D 0%, #F7B731 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Theme-aware Text Utilities */
+    .theme-text-primary { color: var(--text-primary); }
+    .theme-text-secondary { color: var(--text-secondary); }
+    .theme-text-muted { color: var(--text-muted); }
+    .theme-accent { color: var(--accent-heading); }
+    .theme-divider { border-color: var(--divider); }
+
+    /* Frosted Glassmorphism Cards */
+    .link-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .link-card:hover {
+      background: var(--card-bg-hover);
+      border-color: var(--card-border-hover);
+      transform: translateY(-2.5px);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .link-card:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .theme-pill {
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .theme-copy-btn {
+      background: var(--copy-btn-bg);
+      color: var(--copy-btn-text);
+    }
+
+    /* Theme Switcher Active Button */
+    .theme-switch-btn {
+      transition: all 0.22s ease;
+    }
+    .theme-switch-btn.active {
+      background: linear-gradient(135deg, #F27D3D 0%, #F7B731 100%);
+      color: #121212;
+      box-shadow: 0 4px 12px -2px rgba(242, 125, 61, 0.45);
+    }
+
+    /* Logo Badge Glow */
+    .logo-badge {
+      box-shadow:
+        0 0 0 1px rgba(247, 183, 49, 0.32),
+        0 18px 42px -12px rgba(242, 125, 61, 0.42);
+    }
+
+    /* Entrance Animation */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      opacity: 0;
+      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.16s; }
+    .delay-3 { animation-delay: 0.24s; }
+    .delay-4 { animation-delay: 0.32s; }
+    .delay-5 { animation-delay: 0.40s; }
+
+    /* Toast Notification */
+    #toast {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body data-theme="sunset" class="min-h-screen relative antialiased selection:bg-brand-orange/30 selection:text-white">
+
+  <!-- Animated Aurora Mesh Background -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+  </div>
+
+  <!-- Subtle Halftone Print-House Dot Grid -->
+  <div class="halftone-overlay" aria-hidden="true"></div>
+
+  <!-- Main Container -->
+  <main class="relative z-10 max-w-md mx-auto px-4 pt-5 pb-12">
+
+    <!-- Top Utility Bar with Live Background Switcher -->
+    <div class="flex items-center justify-center mb-6 animate-fade-up">
+      <!-- Floating Background Theme Switcher Pill -->
+      <div class="theme-pill inline-flex items-center p-1 rounded-full gap-0.5" role="group" aria-label="Background Style Switcher">
+        <button
+          type="button"
+          data-theme-btn="sunset"
+          onclick="setTheme('sunset')"
+          class="theme-switch-btn active px-2.5 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1.5 theme-text-secondary"
+          title="Sunset Aurora"
+        >
+          <span class="w-2 h-2 rounded-full bg-gradient-to-tr from-[#F27D3D] to-[#F7B731] ring-1 ring-black/20"></span>
+          <span class="hidden xs:inline sm:inline">Sunset</span>
+        </button>
+        <button
+          type="button"
+          data-theme-btn="midnight"
+          onclick="setTheme('midnight')"
+          class="theme-switch-btn px-2.5 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1.5 theme-text-secondary"
+          title="Midnight Gold"
+        >
+          <span class="w-2 h-2 rounded-full bg-gradient-to-tr from-[#38BDF8] to-[#F7B731] ring-1 ring-black/20"></span>
+          <span class="hidden xs:inline sm:inline">Midnight</span>
+        </button>
+        <button
+          type="button"
+          data-theme-btn="paper"
+          onclick="setTheme('paper')"
+          class="theme-switch-btn px-2.5 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1.5 theme-text-secondary"
+          title="Paper Luxe"
+        >
+          <span class="w-2 h-2 rounded-full bg-gradient-to-tr from-[#FDE68A] to-[#FDBA74] ring-1 ring-black/20"></span>
+          <span class="hidden xs:inline sm:inline">Paper</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 1. Header / Brand Section -->
+    <header class="text-center mb-8 animate-fade-up delay-1">
+      <!-- Crisp White Rounded Logo Badge -->
+      <div class="mx-auto w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-white p-3 flex items-center justify-center logo-badge mb-5 overflow-hidden">
+        <img
+          src="favicon.PNG"
+          alt="AL DAYEH Printing & Packaging Logo"
+          class="w-full h-full object-contain"
+          onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';"
+        />
+        <!-- Styled SVG Fallback if favicon.PNG cannot load in sandbox -->
+        <div id="logoFallback" class="hidden flex-col items-center justify-center w-full h-full select-none">
+          <div class="flex flex-col items-center gap-1 mb-1">
+            <div class="w-10 h-2.5 rounded-sm bg-[#212429]"></div>
+            <div class="flex gap-1">
+              <div class="w-2.5 h-5 rounded-sm bg-[#E87946]"></div>
+              <div class="w-2.5 h-5 rounded-sm bg-[#F2A341]"></div>
+              <div class="w-2.5 h-5 rounded-sm bg-[#F7CA52]"></div>
+            </div>
+          </div>
+          <span class="text-[#212429] font-extrabold text-[11px] tracking-wider leading-none">AL DAYEH</span>
+          <span class="text-[#212429]/70 text-[6px] tracking-[0.22em] mt-0.5">HIGH QUALITY</span>
+        </div>
+      </div>
+
+      <h1 class="text-2xl sm:text-[26px] font-extrabold tracking-tight theme-text-primary">
+        AL DAYEH <span class="text-gradient">Printing</span>
+      </h1>
+      <p class="text-sm font-medium theme-text-secondary tracking-wide mt-0.5">
+        Printing &amp; Packaging
+      </p>
+
+      <h2 class="font-ar text-lg sm:text-xl font-bold theme-text-primary mt-2" dir="rtl">
+        مطبعة الداية للطباعة والتغليف
+      </h2>
+
+      <!-- Tagline Pill -->
+      <div class="theme-pill inline-flex items-center gap-2 mt-3 px-4 py-1.5 rounded-full shadow-inner">
+        <span class="font-ar text-xs sm:text-sm font-bold text-gradient" dir="rtl">مطبوعاتك بشكل مختلف</span>
+        <span class="w-1 h-1 rounded-full bg-neutral-400"></span>
+        <span class="text-[11px] font-semibold tracking-wider theme-text-secondary uppercase">High Quality PDP</span>
+      </div>
+    </header>
+
+    <!-- 2. Follow Us / Links Section -->
+    <section class="mb-7 animate-fade-up delay-2" aria-labelledby="follow-heading">
+      <div class="flex items-center justify-between mb-3 px-1">
+        <h3 id="follow-heading" class="text-xs font-bold uppercase tracking-widest theme-text-muted">
+          Follow Us &amp; Links
+        </h3>
+        <span class="font-ar text-xs font-bold theme-accent" dir="rtl">تابعنا وتواصل معنا</span>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Facebook -->
+        <a
+          href="https://www.facebook.com/aldayeh.comp/?locale=ar_AR"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-card group flex items-center justify-between p-3.5 rounded-2xl"
+        >
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-[#1877F2]/15 text-[#1877F2] flex items-center justify-center group-hover:scale-105 transition">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-sm theme-text-primary group-hover:text-brand-orange transition">Facebook</p>
+              <p class="font-ar text-xs theme-text-muted" dir="rtl">فيسبوك — مطبعة الداية</p>
+            </div>
+          </div>
+          <svg class="w-4 h-4 theme-text-muted group-hover:text-brand-orange group-hover:translate-x-1 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </a>
+
+        <!-- Instagram -->
+        <a
+          href="https://www.instagram.com/aldayeh.co?igsh=ZTg5YWhtczNnYWI="
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-card group flex items-center justify-between p-3.5 rounded-2xl"
+        >
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-[#F58529]/20 via-[#DD2A7B]/20 to-[#8134AF]/20 text-[#E1306C] flex items-center justify-center group-hover:scale-105 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-sm theme-text-primary group-hover:text-brand-orange transition">Instagram</p>
+              <p class="text-xs theme-text-muted">@aldayeh.co</p>
+            </div>
+          </div>
+          <svg class="w-4 h-4 theme-text-muted group-hover:text-brand-orange group-hover:translate-x-1 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </a>
+
+        <!-- Website -->
+        <a
+          href="https://aldayehprint.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-card group flex items-center justify-between p-3.5 rounded-2xl"
+        >
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-brand-orange/15 text-brand-orange flex items-center justify-center group-hover:scale-105 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-sm theme-text-primary group-hover:text-brand-orange transition">Official Website</p>
+              <p class="text-xs theme-text-muted">aldayehprint.com</p>
+            </div>
+          </div>
+          <svg class="w-4 h-4 theme-text-muted group-hover:text-brand-orange group-hover:translate-x-1 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </a>
+
+        <!-- Telegram (Easily editable href) -->
+        <a
+          href="#"
+          id="telegramLink"
+          class="link-card group flex items-center justify-between p-3.5 rounded-2xl"
+        >
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-[#229ED9]/15 text-[#229ED9] flex items-center justify-center group-hover:scale-105 transition">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-sm theme-text-primary group-hover:text-brand-orange transition">Telegram</p>
+              <p class="font-ar text-xs theme-text-muted" dir="rtl">تلغرام — قريباً</p>
+            </div>
+          </div>
+          <svg class="w-4 h-4 theme-text-muted group-hover:text-brand-orange group-hover:translate-x-1 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </a>
+
+        <!-- WhatsApp -->
+        <a
+          href="https://wa.me/963964470240"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-card group flex items-center justify-between p-3.5 rounded-2xl"
+        >
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-[#25D366]/15 text-[#25D366] flex items-center justify-center group-hover:scale-105 transition">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.43zM12.07 21.84h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.85-9.92 9.85zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-sm theme-text-primary group-hover:text-brand-orange transition">WhatsApp</p>
+              <p class="font-ar text-xs theme-text-muted" dir="rtl">واتساب — 0964470240</p>
+            </div>
+          </div>
+          <svg class="w-4 h-4 theme-text-muted group-hover:text-brand-orange group-hover:translate-x-1 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. Contact / Phone Numbers Section -->
+    <section class="mb-7 animate-fade-up delay-3" aria-labelledby="phones-heading">
+      <div class="flex items-center justify-between mb-3 px-1">
+        <h3 id="phones-heading" class="text-xs font-bold uppercase tracking-widest theme-text-muted">
+          Direct Contact
+        </h3>
+        <span class="font-ar text-xs font-bold theme-accent" dir="rtl">أرقام التواصل</span>
+      </div>
+
+      <div class="space-y-2.5">
+        <!-- Phone 1 -->
+        <div class="link-card flex items-center justify-between p-3 rounded-2xl">
+          <a href="tel:0964470240" class="flex items-center gap-3.5 flex-1 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-brand-orange/15 text-brand-orange flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div class="truncate">
+              <p class="font-bold text-sm theme-text-primary tracking-wider">0964 470 240</p>
+              <p class="font-ar text-[11px] theme-text-muted" dir="rtl">موبايل / واتساب</p>
+            </div>
+          </a>
+          <button
+            type="button"
+            onclick="copyText('0964470240', 'Phone number copied!')"
+            class="theme-copy-btn px-3 py-1.5 rounded-xl hover:bg-brand-orange hover:text-neutral-950 text-xs font-semibold transition flex items-center gap-1.5 shrink-0"
+            aria-label="Copy 0964470240"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Copy
+          </button>
+        </div>
+
+        <!-- Phone 2 -->
+        <div class="link-card flex items-center justify-between p-3 rounded-2xl">
+          <a href="tel:0944339590" class="flex items-center gap-3.5 flex-1 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-brand-orange/15 text-brand-orange flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div class="truncate">
+              <p class="font-bold text-sm theme-text-primary tracking-wider">0944 339 590</p>
+              <p class="font-ar text-[11px] theme-text-muted" dir="rtl">موبايل / واتساب</p>
+            </div>
+          </a>
+          <button
+            type="button"
+            onclick="copyText('0944339590', 'Phone number copied!')"
+            class="theme-copy-btn px-3 py-1.5 rounded-xl hover:bg-brand-orange hover:text-neutral-950 text-xs font-semibold transition flex items-center gap-1.5 shrink-0"
+            aria-label="Copy 0944339590"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Copy
+          </button>
+        </div>
+
+        <!-- Phone 3 (Damascus Landline) -->
+        <div class="link-card flex items-center justify-between p-3 rounded-2xl">
+          <a href="tel:0114470240" class="flex items-center gap-3.5 flex-1 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-brand-gold/15 text-brand-gold flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                <line x1="4" y1="22" x2="4" y2="15"/>
+              </svg>
+            </div>
+            <div class="truncate">
+              <p class="font-bold text-sm theme-text-primary tracking-wider">011 4470 240</p>
+              <p class="font-ar text-[11px] theme-text-muted" dir="rtl">هاتف أرضي — دمشق (Damascus Landline)</p>
+            </div>
+          </a>
+          <button
+            type="button"
+            onclick="copyText('0114470240', 'Landline copied!')"
+            class="theme-copy-btn px-3 py-1.5 rounded-xl hover:bg-brand-gold hover:text-neutral-950 text-xs font-semibold transition flex items-center gap-1.5 shrink-0"
+            aria-label="Copy 0114470240"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Copy
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Payment Method Section -->
+    <section class="mb-7 animate-fade-up delay-4" aria-labelledby="payment-heading">
+      <div class="flex items-center justify-between mb-3 px-1">
+        <h3 id="payment-heading" class="text-xs font-bold uppercase tracking-widest theme-text-muted">
+          Payment Method
+        </h3>
+        <span class="font-ar text-xs font-bold theme-accent" dir="rtl">طريقة الدفع المعتمدة</span>
+      </div>
+
+      <div class="link-card rounded-2xl p-4 flex items-center gap-4">
+        <!-- Sham Cash Logo Box -->
+        <div class="w-16 h-16 rounded-2xl bg-white p-2 flex items-center justify-center shrink-0 shadow-md overflow-hidden">
+          <img
+            src="شام كاش.jpg"
+            alt="Sham Cash Logo"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; document.getElementById('shamCashFallback').style.display='flex';"
+          />
+          <!-- SVG Fallback for Sham Cash Logo -->
+          <div id="shamCashFallback" class="hidden w-full h-full items-center justify-center">
+            <svg viewBox="0 0 64 64" class="w-11 h-11" fill="none">
+              <path d="M26 10L50 22V34L36 42L30 34L40 28L26 21V10Z" fill="url(#scBlue)"/>
+              <path d="M38 54L14 42V30L28 22L34 30L24 36L38 43V54Z" fill="url(#scTeal)"/>
+              <defs>
+                <linearGradient id="scBlue" x1="26" y1="10" x2="50" y2="42" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#5B86E5"/>
+                  <stop offset="1" stop-color="#2B48B8"/>
+                </linearGradient>
+                <linearGradient id="scTeal" x1="14" y1="22" x2="38" y2="54" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#3AA6A6"/>
+                  <stop offset="1" stop-color="#226F82"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        <div class="flex-1 min-w-0">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 text-[10px] font-bold mb-1.5 font-ar" dir="rtl">
+            ✓ Accepted Payment Method / معتمدة
+          </span>
+          <h4 class="font-ar text-base font-bold theme-text-primary leading-tight" dir="rtl">
+            شام كاش <span class="font-sans text-sm font-semibold theme-text-secondary">(Sham Cash)</span>
+          </h4>
+          <p class="font-ar text-xs theme-text-muted mt-0.5" dir="rtl">
+            الدفع الإلكتروني السريع والآمن
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Location Section -->
+    <section class="mb-8 animate-fade-up delay-5" aria-labelledby="location-heading">
+      <div class="flex items-center justify-between mb-3 px-1">
+        <h3 id="location-heading" class="text-xs font-bold uppercase tracking-widest theme-text-muted">
+          Our Location
+        </h3>
+        <span class="font-ar text-xs font-bold theme-accent" dir="rtl">موقعنا على الخريطة</span>
+      </div>
+
+      <div class="link-card rounded-2xl p-4">
+        <div class="flex items-start gap-3.5 mb-4">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-orange to-brand-gold text-neutral-950 flex items-center justify-center shrink-0 shadow-lg shadow-brand-orange/25">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div>
+            <h4 class="font-ar text-base font-bold theme-text-primary" dir="rtl">مطبعة الداية - الشهبندر، دمشق</h4>
+            <p class="text-xs theme-text-muted mt-0.5">Al-Shahbandar, Damascus, Syria</p>
+          </div>
+        </div>
+
+        <a
+          href="https://www.google.com/maps/search/%D9%85%D8%B7%D8%A8%D8%B9%D8%A9+%D8%A7%D9%84%D8%AF%D8%A7%D9%8A%D8%A9+%D8%A7%D9%84%D8%B4%D9%87%D8%A8%D9%86%D8%AF%D8%B1%E2%80%AD%E2%80%AD/@33.5195178,36.2868908,15z?entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3DD"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-brand-orange to-brand-gold text-neutral-950 font-bold text-sm shadow-lg shadow-brand-orange/25 hover:brightness-110 active:scale-[0.98] transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+          </svg>
+          <span>Open in Google Maps</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs theme-text-muted pt-3 border-t theme-divider animate-fade-up delay-5">
+      <p>&copy; <span id="year"></span> AL DAYEH Printing &amp; Packaging</p>
+      <p class="font-ar text-[11px] theme-text-muted opacity-80 mt-1" dir="rtl">جميع الحقوق محفوظة — مطبعة الداية</p>
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 z-[60] pointer-events-none px-4 py-2.5 rounded-full bg-neutral-900 border border-brand-orange/50 text-white text-xs font-semibold shadow-2xl flex items-center gap-2 whitespace-nowrap"
+  >
+    <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
+    <span id="toastMessage">Copied!</span>
+  </div>
+
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme Switcher Logic (with localStorage persistence)
+    const themeLabels = {
+      sunset: 'Sunset Aurora',
+      midnight: 'Midnight Gold',
+      paper: 'Paper Luxe'
+    };
+
+    function setTheme(themeName, notify = true) {
+      document.body.setAttribute('data-theme', themeName);
+      document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-theme-btn') === themeName);
+      });
+      try {
+        localStorage.setItem('aldayeh_theme', themeName);
+      } catch (e) {}
+      if (notify && themeLabels[themeName]) {
+        showToast(`Background: ${themeLabels[themeName]}`);
+      }
+    }
+
+    // Restore saved theme on load
+    (function initTheme() {
+      try {
+        const saved = localStorage.getItem('aldayeh_theme');
+        if (saved && themeLabels[saved]) {
+          setTheme(saved, false);
+        }
+      } catch (e) {}
+    })();
+
+    // Toast notification helper
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2400);
+    }
+
+    // Reliable Copy-to-Clipboard using execCommand fallback (iframe safe)
+    function copyText(text, successMsg = 'Copied!') {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Could not copy automatically');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // Telegram placeholder toast
+    document.getElementById('telegramLink').addEventListener('click', function (e) {
+      if (this.getAttribute('href') === '#') {
+        e.preventDefault();
+        showToast('Add your Telegram link in code (#)');
+      }
+    });
+  </script>
+</body>
+</html>
